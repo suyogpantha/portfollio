@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact | {{ site_profile.name|default:"Portfolio" }}{% endblock %}
+
+{% block content %}
+<section class="section page-hero">
+  <div class="container reveal">
+    <span class="section-index">01 / Contact</span>
+    <h1>Let's start a <span class="gradient-text">conversation.</span></h1>
+    <p class="lead">Got a project, a question or just want to say hello? Drop me a message and I'll get back to you.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="section-heading">
+        <span class="section-index">Reach out</span>
+        <h2>Find me <span class="gradient-text">here.</span></h2>
+        <p class="muted">I usually reply within a day or two.</p>
+      </div>
+      <ul class="contact-list">
+        {% if site_profile.email %}
+          <li><span class="card-icon">@</span><div><strong>Email</strong><a class="contact-value" href="mailto:{{ site_profile.email }}">{{ site_profile.email }}</a></div></li>
+        {% endif %}
+        {% if site_profile.phone %}
+          <li><span class="card-icon">&#9742;</span><div><strong>Phone</strong><span class="contact-value">{{ site_profile.phone }}</span></div></li>
+        {% endif %}
+        {% if site_profile.location %}
+          <li><span class="card-icon">&#128205;</span><div><strong>Location</strong><span class="contact-value">{{ site_profile.location }}</span></div></li>
+        {% endif %}
+        {% if site_profile.github_url %}
+          <li><span class="card-icon">&#128279;</span><div><strong>GitHub</strong><a class="contact-value" href="{{ site_profile.github_url }}" target="_blank" rel="noopener">{{ site_profile.github_url }}</a></div></li>
+        {% endif %}
+      </ul>
+      {% if site_profile.available_for_hire %}<div class="status-pill"><span class="dot"></span> Currently available for new work</div>{% endif %}
+    </div>
+
+    <div class="card form-card reveal">
+      <h2>Send a message</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-full">Send message <span aria-hidden="true">&rarr;</span></button>
+      </form>
+      <p class="muted form-note">Your message is saved securely and sent to the site owner.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

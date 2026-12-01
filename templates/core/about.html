@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}About | {{ site_profile.name|default:"Portfolio" }}{% endblock %}
+
+{% block content %}
+<section class="section page-hero">
+  <div class="container reveal">
+    <span class="section-index">01 / About</span>
+    <h1>Code with purpose, <span class="gradient-text">design with care.</span></h1>
+    <p class="lead">{{ profile.bio }}</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container about-grid">
+    <div class="reveal">
+      <div class="section-heading">
+        <span class="section-index">My journey</span>
+        <h2>Experience</h2>
+      </div>
+      <div class="timeline">
+        {% for item in experiences %}
+          <article class="timeline-item">
+            <span class="timeline-marker"></span>
+            <p class="timeline-date"> jan-2026/</p>
+            <h3>{{ item.role }}</h3>
+            <p class="company">{{ item.company }}</p>
+            <p class="muted">{{ item.description }}</p>
+          </article>
+        {% empty %}
+          <p class="muted">Experience entries will appear here.</p>
+        {% endfor %}
+      </div>
+
+      <div class="section-heading">
+        <span class="section-index">Where I learned</span>
+        <h2>Education</h2>
+      </div>
+      <div class="timeline">
+        {% for item in education %}
+          <article class="timeline-item">
+            <span class="timeline-marker"></span>
+            <p class="timeline-date">2025-2026</p>
+            <h3>django course in soft yatri</h3>
+            <p class="company">SOFT YATRI</p>
+            <p class="muted">{{ item.description }}</p>
+          </article>
+        {% empty %}
+          <p class="muted">Education entries will appear here.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="reveal">
+      <div class="card info-card">
+        <div class="profile-mini">
+          {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{{ profile.name }}">{% else %}<div class="avatar-placeholder">{{ profile.name|slice:":1" }}</div>{% endif %}
+          <div><h3 style="margin:0">{{ profile.name }}</h3><span class="muted" style="font-size:.85rem">{{ profile.headline }}</span></div>
+        </div>
+        <h3>Quick facts</h3>
+        <ul class="info-list">
+          <li><span>Email</span><strong><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></strong></li>
+          {% if profile.phone %}<li><span>Phone</span><strong>9841119564</strong></li>{% endif %}
+          {% if profile.location %}<li><span>Based in</span><strong>{{ profile.location }}</strong></li>{% endif %}
+          <li><span>Status</span><strong>{% if profile.available_for_hire %}Open to work{% else %}Booked out{% endif %}</strong></li>
+        </ul>
+        {% if profile.resume %}<a href="{{ profile.resume.url }}" class="btn btn-primary btn-full" target="_blank" rel="noopener">Download r&eacute;sum&eacute;</a>{% endif %}
+      </div>
+
+      <div class="card info-card">
+        <h3>How I can help</h3>
+        <ul class="service-list">
+          {% for service in services %}
+            <li><span class="card-icon">{{ service.icon|default:"✨" }}</span><div><strong>{{ service.title }}</strong><p class="muted">{{ service.description }}</p></div></li>
+          {% empty %}
+            <li class="muted">No services yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">02 / Toolbox</span>
+      <h2>Skills &amp; <span class="gradient-text">technologies.</span></h2>
+      <p class="muted">A snapshot of the tools I use to build reliable, polished products.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for skill in skills %}
+        <div class="card skill-card reveal">
+          <div class="skill-top"><span class="card-icon">{{ skill.icon|default:"✨" }}</span><span class="tag">{{ skill.get_category_display }}</span></div>
+          <h3>{{ skill.name }}</h3>
+          <div class="skill-track"><div class="skill-fill" style="--level: {{ skill.proficiency }}%"></div></div>
+          <p class="muted skill-percent">{{ skill.proficiency }}% proficiency</p>
+        </div>
+      {% empty %}
+        <p class="muted">No skills added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-section compact">
+  <div class="container cta-card reveal">
+    <h2>Want to work together?</h2>
+    <p class="muted">I'm always happy to hear about interesting projects.</p>
+    <a href="{% url 'core:contact' %}" class="btn btn-primary">Get in touch &rarr;</a>
+  </div>
+</section>
+{% endblock %}

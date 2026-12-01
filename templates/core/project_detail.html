@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} | {{ site_profile.name|default:"Portfolio" }}{% endblock %}
+{% block meta_description %}{{ project.summary }}{% endblock %}
+
+{% block content %}
+<section class="section detail-section">
+  <div class="container">
+    <a href="{% url 'core:projects' %}" class="text-link back-link">&larr; Back to all projects</a>
+
+    <div class="detail-grid reveal">
+      <div class="detail-copy">
+        <span class="tag">{{ project.category|default:"Project" }}</span>
+        <h1>{{ project.title }}</h1>
+        <p class="lead">{{ project.summary }}</p>
+
+        {% if project.description %}
+          <div class="prose">
+            <h2>About this project</h2>
+            <p>{{ project.description|linebreaksbr }}</p>
+          </div>
+        {% endif %}
+
+        <div class="detail-block">
+          <h3>Technologies used</h3>
+          <div class="tech-list">
+            {% for tech in project.technology_list %}<span class="chip">{{ tech }}</span>{% empty %}<span class="muted">Not specified</span>{% endfor %}
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          {% if project.live_url %}<a href="{{ project.live_url }}" class="btn btn-primary" target="_blank" rel="noopener">Live demo &rarr;</a>{% endif %}
+          {% if project.github_url %}<a href="{{ project.github_url }}" class="btn btn-ghost" target="_blank" rel="noopener">View source</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="detail-visual">
+        {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">{% else %}<div class="detail-placeholder">{{ project.title|slice:":1" }}</div>{% endif %}
+        <div class="detail-facts">
+          <div class="fact"><span>Category</span><strong>{{ project.category|default:"Project" }}</strong></div>
+          <div class="fact"><span>Status</span><strong>{% if project.featured %}Featured work{% else %}Completed{% endif %}</strong></div>
+          {% if project.completed_on %}<div class="fact"><span>Completed</span><strong>{{ project.completed_on|date:"F Y" }}</strong></div>{% endif %}
+        </div>
+        <p class="muted centered">Interested in something similar? <a href="{% url 'core:contact' %}">Let's talk</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section compact">
+  <div class="container cta-card reveal">
+    <h2>Like what you see?</h2>
+    <p class="muted">Let's discuss how I can help with your next project.</p>
+    <a href="{% url 'core:contact' %}" class="btn btn-primary">Contact me &rarr;</a>
+  </div>
+</section>
+{% endblock %}

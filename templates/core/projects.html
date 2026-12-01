@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Projects | {{ site_profile.name|default:"Portfolio" }}{% endblock %}
+
+{% block content %}
+<section class="section page-hero">
+  <div class="container reveal">
+    <span class="section-index">01 / Portfolio</span>
+    <h1>Selected work, <span class="gradient-text">real impact.</span></h1>
+    <p class="lead">A collection of applications, experiments and ideas brought to life with thoughtful code and design.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="filters reveal">
+      <a href="{% url 'core:projects' %}" class="filter-chip {% if not active_category %}active{% endif %}">All projects</a>
+      {% for category in categories %}
+        {% if category %}
+          <a href="{% url 'core:projects' %}?category={{ category|urlencode }}" class="filter-chip {% if active_category == category %}active{% endif %}">{{ category }}</a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="grid grid-3">
+      {% for project in projects %}
+        <article class="card project-card reveal">
+          <div class="project-image">
+            {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">{% else %}<div class="project-image-placeholder"><span>{{ project.title|slice:":1" }}</span></div>{% endif %}
+            <span class="project-overlay">View case study &rarr;</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="tag">{{ project.category|default:"Project" }}</span>{% if project.featured %}<span class="star" title="Featured">&#9733;</span>{% endif %}</div>
+            <h3>{{ project.title }}</h3>
+            <p class="muted">{{ project.summary }}</p>
+            <div class="tech-list">{% for tech in project.technology_list %}<span class="chip">{{ tech }}</span>{% endfor %}</div>
+            <div class="project-actions">
+              <a href="{% url 'core:project_detail' project.slug %}" class="text-link">Explore project &rarr;</a>
+              {% if project.live_url %}<a href="{{ project.live_url }}" class="chip live-chip" target="_blank" rel="noopener">Live site &nearr;</a>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <h3>Nothing here yet</h3>
+          <p class="muted">Try another category or add projects in the <a href="{% url 'admin:index' %}">admin panel</a>.</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+      <nav class="pagination" aria-label="Project pages">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}{% if active_category %}&category={{ active_category|urlencode }}{% endif %}">&larr; Previous</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}{% if active_category %}&category={{ active_category|urlencode }}{% endif %}">Next &rarr;</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-section compact">
+  <div class="container cta-card reveal">
+    <h2>Have something in mind?</h2>
+    <p class="muted">Your project could be the next one here.</p>
+    <a href="{% url 'core:contact' %}" class="btn btn-primary">Let's build it &rarr;</a>
+  </div>
+</section>
+{% endblock %}

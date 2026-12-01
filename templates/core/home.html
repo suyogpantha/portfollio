@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="hero-kicker"><span class="pulse-dot"></span> Available for freelance work</div>
+      <h1 class="hero-title">Digital experiences, <span class="gradient-text">beautifully built.</span></h1>
+      <div class="hero-role">
+        &gt; {{ profile.headline }}<span class="type-caret" aria-hidden="true"></span>
+      </div>
+      <p class="hero-bio">{{ profile.bio }}</p>
+
+      <div class="hero-actions">
+        <a href="{% url 'core:projects' %}" class="btn btn-primary">Explore my work <span aria-hidden="true">&rarr;</span></a>
+        <a href="{% url 'core:contact' %}" class="btn btn-ghost">Let's collaborate</a>
+      </div>
+
+      <div class="hero-socials">
+        {% if profile.github_url %}<a class="social-btn" href="{{ profile.github_url }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">GH</a>{% endif %}
+        {% if profile.linkedin_url %}<a class="social-btn" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">IN</a>{% endif %}
+        {% if profile.twitter_url %}<a class="social-btn" href="{{ profile.twitter_url }}" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter">X</a>{% endif %}
+        {% if profile.email %}<a class="social-btn" href="mailto:{{ profile.email }}" aria-label="Email" title="Email">@</a>{% endif %}
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card"><strong>{{ stats.projects }}</strong><span>Projects</span></div>
+        <div class="stat-card"><strong>{{ stats.skills }}</strong><span>Skills</span></div>
+        <div class="stat-card"><strong>{{ stats.experience }}</strong><span>Years of work</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="art-halo"></div>
+      <div class="art-frame">
+        {% if profile.avatar %}
+          <img src="{{ profile.avatar.url }}" alt="">
+        {% else %}
+          <div class="avatar-placeholder">{{ profile.name|slice:":1" }}</div>
+        {% endif %}
+      </div>
+      <div class="code-card">
+        <div class="code-head"><i></i><i></i><i></i></div>
+        <code><b>const</b> developer = {<br>&nbsp;&nbsp;name: <b>'{{ profile.name|lower|cut:' ' }}'</b>,<br>&nbsp;&nbsp;stack: <b>'Django'</b>,<br>&nbsp;&nbsp;passion: <b>'building'</b><br>};</code>
+      </div>
+      <div class="float-badge one"><span>⚡</span> Fast &amp; reliable</div>
+      <div class="float-badge two"><span>✨</span> Detail-obsessed</div>
+    </div>
+  </div>
+</section>
+
+{% if skills %}
+<div class="marquee" aria-label="Technologies I work with">
+  <div class="marquee-track">
+    {% for skill in skills %}<span>{{ skill.name }} <em>&#10022;</em></span>{% endfor %}
+    {% for skill in skills %}<span>{{ skill.name }} <em>&#10022;</em></span>{% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<section class="section section-alt" id="services">
+  <div class="container">
+    <div class="section-heading reveal">
+      <span class="section-index">01 / What I do</span>
+      <h2>Services built around <span class="gradient-text">your ideas.</span></h2>
+      <p class="muted">From the first sketch to the final deploy, I help turn ideas into products people enjoy using.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for service in services %}
+        <article class="card service-card reveal">
+          <span class="num">0{{ forloop.counter }}</span>
+          <span class="card-icon">{{ service.icon|default:"✨" }}</span>
+          <h3>{{ service.title }}</h3>
+          <p class="muted">{{ service.description }}</p>
+          <a href="{% url 'core:contact' %}" class="text-link">Let's discuss &rarr;</a>
+        </article>
+      {% empty %}
+        <p class="muted">Services will be added soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading section-heading-row reveal">
+      <div>
+        <span class="section-index">02 / Selected work</span>
+        <h2>Featured <span class="gradient-text">projects.</span></h2>
+        <p class="muted">A few things I've designed, built and shipped.</p>
+      </div>
+      <a href="{% url 'core:projects' %}" class="text-link">View all projects &rarr;</a>
+    </div>
+    <div class="grid grid-3">
+      {% for project in featured_projects %}
+        <article class="card project-card reveal">
+          <div class="project-image">
+            {% if project.image %}<img src="{{ project.image.url }}" alt="{{ project.title }}">{% else %}<div class="project-image-placeholder"><span>{{ project.title|slice:":1" }}</span></div>{% endif %}
+            <span class="project-overlay">View case study &rarr;</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="tag">{{ project.category|default:"Project" }}</span>{% if project.featured %}<span class="star">&#9733;</span>{% endif %}</div>
+            <h3>{{ project.title }}</h3>
+            <p class="muted">{{ project.summary }}</p>
+            <div class="tech-list">{% for tech in project.technology_list|slice:":3" %}<span class="chip">{{ tech }}</span>{% endfor %}</div>
+            <div class="project-actions">
+              <a href="{% url 'core:project_detail' project.slug %}" class="text-link">Explore project &rarr;</a>
+              {% if project.live_url %}<a href="{{ project.live_url }}" class="chip live-chip" target="_blank" rel="noopener">Live site &nearr;</a>{% endif %}
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <p class="muted">No featured projects yet. Add them in the <a href="{% url 'admin:index' %}">admin panel</a>.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container skills-layout">
+    <div class="section-heading reveal">
+      <span class="section-index">03 / Toolbox</span>
+      <h2>Skills that make it <span class="gradient-text">happen.</span></h2>
+      <p class="muted">The languages, frameworks and tools I reach for every day.</p>
+      <a href="{% url 'core:about' %}" class="btn btn-ghost">More about me</a>
+    </div>
+    <div class="skills-grid">
+      {% for skill in skills %}
+        <div class="skill reveal">
+          <div class="skill-top"><span>{{ skill.icon }} {{ skill.name }}</span><span class="muted">{{ skill.proficiency }}%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="--level: {{ skill.proficiency }}%"></div></div>
+        </div>
+      {% empty %}
+        <p class="muted">No skills added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container cta-card reveal">
+    <p class="eyebrow">Have an idea?</p>
+    <h2>Let's create something <span class="gradient-text">remarkable.</span></h2>
+    <p class="muted">Tell me what you're working on and I'll help you build it right.</p>
+    <a href="{% url 'core:contact' %}" class="btn btn-primary">Start a conversation <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</section>
+{% endblock %}
