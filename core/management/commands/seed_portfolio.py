@@ -28,9 +28,9 @@ class Command(BaseCommand):
         profile.email = 'suyog@example.com'
         profile.phone = '9841119564'
         profile.location = 'Kathmandu, Nepal'
-        profile.github_url = 'https://github.com/'
+        profile.github_url = 'https://github.com/suyogpantha'
         profile.linkedin_url = 'https://www.linkedin.com/'
-        profile.avatar.name = 'profile/suyog-profile.jpg'
+        profile.avatar.name = 'profile/suyog-portrait.webp'
         profile.available_for_hire = True
         profile.save()
         verbose = options['verbosity']
@@ -41,12 +41,10 @@ class Command(BaseCommand):
             ('Python', 'language', 90, '🐍', 1),
             ('HTML & CSS', 'language', 85, '🧩', 2),
             ('Django', 'framework', 88, '🎯', 3),
-            ('React', 'framework', 75, '⚛️', 4),
-            ('SQLite', 'database', 85, '🗄️', 5),
-            ('Docker', 'tool', 70, '🐳', 6),
-            ('Git', 'tool', 85, '🔧', 7),
+            ('SQLite', 'database', 85, '🗄️', 4),
+            ('Git', 'tool', 85, '🔧', 5),
         ]
-        Skill.objects.filter(name__in=['PostgreSQL', 'JavaScript']).delete()
+        Skill.objects.filter(name__in=['PostgreSQL', 'JavaScript', 'React', 'Docker']).delete()
         for name, category, proficiency, icon, order in skills:
             Skill.objects.update_or_create(
                 name=name,
@@ -72,7 +70,7 @@ class Command(BaseCommand):
                 'category': 'Web App',
                 'technologies': 'Django, Python, HTML, CSS',
                 'image': 'projects/portfolio-cms.png',
-                'github_url': 'https://github.com/',
+                'github_url': 'https://github.com/suyogpantha',
                 'live_url': '',
                 'featured': True,
                 'order': 1,
@@ -87,7 +85,7 @@ class Command(BaseCommand):
                 'category': 'Restaurant',
                 'technologies': 'Django, Python, HTML, CSS',
                 'image': 'projects/restaurant.png',
-                'github_url': 'https://github.com/',
+                'github_url': 'https://github.com/suyogpantha',
                 'live_url': 'https://suyog.pythonanywhere.com/',
                 'featured': True,
                 'order': 2,
@@ -99,7 +97,7 @@ class Command(BaseCommand):
                 'category': 'E-commerce',
                 'technologies': 'Django, HTML, CSS',
                 'image': 'projects/shop-front.png',
-                'github_url': 'https://github.com/',
+                'github_url': 'https://github.com/suyogpantha',
                 'live_url': '',
                 'featured': True,
                 'order': 3,
@@ -111,7 +109,7 @@ class Command(BaseCommand):
                 'category': 'Dashboard',
                 'technologies': 'Django, Python, HTML, CSS',
                 'image': 'projects/weather-dashboard-screenshot.png',
-                'github_url': 'https://github.com/',
+                'github_url': 'https://github.com/suyogpantha',
                 'live_url': 'https://suyogweather.pythonanywhere.com/',
                 'featured': True,
                 'order': 4,

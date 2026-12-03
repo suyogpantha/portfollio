@@ -67,7 +67,7 @@ class PortfolioTests(TestCase):
 
     def test_images_are_attached(self):
         profile = Profile.load()
-        self.assertTrue(profile.avatar.name.endswith('suyog-profile.jpg'))
+        self.assertTrue(profile.avatar.name.endswith('suyog-home.webp'))
         self.assertTrue(Project.objects.exclude(image='').exists())
         self.assertTrue(
             Project.objects.get(title='Restaurant').image.name.endswith('restaurant.png')

@@ -13,6 +13,13 @@
   <input type="checkbox" id="theme-switch" class="hidden-input" aria-label="Toggle colour theme">
   <input type="checkbox" id="nav-menu" class="hidden-input" aria-label="Toggle menu">
 
+  <div class="bg-3d" aria-hidden="true">
+    <div class="bg-3d__floor"></div>
+    <div class="bg-3d__cube cube-one"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="bg-3d__cube cube-two"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="bg-3d__cube cube-three"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
   <header class="site-header" id="top">
     <nav class="container nav" aria-label="Main navigation">
       <a href="{% url 'core:home' %}" class="brand">
@@ -86,5 +93,12 @@
       {% if site_profile and site_profile.available_for_hire %}<span class="status-pill"><span class="dot"></span> Available for work</span>{% endif %}
     </div>
   </footer>
+
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="ring-scale"><span class="ring-spin"></span></span>
+  </div>
+
+  <script src="{% static 'js/cursor.js' %}" defer></script>
 </body>
 </html>
