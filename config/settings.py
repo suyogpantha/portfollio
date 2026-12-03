@@ -27,6 +27,8 @@ SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-change-me')
 DEBUG = os.environ.get('DEBUG', 'True').strip().lower() in {'1', 'true', 'yes', 'on'}
 ALLOWED_HOSTS = [
     'https://suyog15.onrender.com',
+    'localhost',
+    '127.0.0.1',
 ]
 
 INSTALLED_APPS = [
