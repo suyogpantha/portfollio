@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.http import JsonResponse
 from django.views.generic import DetailView, FormView, ListView, TemplateView
+from types import SimpleNamespace
 
 from .forms import ContactForm
 from .models import Education, Experience, Profile, Project, Service, Skill
@@ -58,18 +59,65 @@ class ProjectListView(SiteContextMixin, ListView):
         context = super().get_context_data(**kwargs)
         context['categories'] = Project.objects.values_list('category', flat=True).distinct()
         context['active_category'] = self.request.GET.get('category', '')
-        # Manually written default project shown in the projects section.
-        context['default_project'] = {
-            'title': 'Subway Dash 3D',
-            'slug': 'subway-suffer-game',
-            'summary': 'An endless 3D subway runner built with Django, Three.js and plain JavaScript — dodge trains, jump barriers and chase the high score.',
-            'category': 'Game',
-            'featured': True,
-            'technologies': ['Python', 'Django', 'Three.js', 'JavaScript', 'SQLite'],
-            'github_url': 'https://github.com/suyogpantha',
-            'live_url': '',
-            'image': None,
-        }
+        # Manually written default projects shown in the projects section,
+        # each with its own image from the media folder.
+        context['default_projects'] = [
+            SimpleNamespace(
+                title='Subway Dash 3D',
+                slug='subway-suffer-game',
+                summary='Subway suffer game — an endless subway runner built with Django, Three.js and plain JavaScript: dodge trains, jump barriers and chase the high score.',
+                category='Game',
+                featured=True,
+                technologies=['django', 'Python', 'CSS', 'JS'],
+                github_url='',
+                live_url='',
+                image=SimpleNamespace(url='/media/projects/Screenshot_2026-12-03_130328.png'),
+            ),
+            SimpleNamespace(
+                title='Portfolio CMS',
+                slug='portfolio-cms',
+                summary='A Django-powered portfolio with a full admin content manager.',
+                category='Web App',
+                featured=True,
+                technologies=['Django', 'Python', 'HTML', 'CSS'],
+                github_url='https://github.com/suyogpantha',
+                live_url='',
+                image=SimpleNamespace(url='/media/projects/portfolio-cms.png'),
+            ),
+            SimpleNamespace(
+                title='Restaurant',
+                slug='restaurant',
+                summary='A restaurant site with menus, reservations and admin-managed dishes.',
+                category='Restaurant',
+                featured=True,
+                technologies=['Django', 'Python', 'HTML', 'CSS'],
+                github_url='https://github.com/suyogpantha',
+                live_url='https://suyog.pythonanywhere.com/',
+                image=SimpleNamespace(url='/media/projects/restaurant.png'),
+            ),
+            SimpleNamespace(
+                title='Shop Front',
+                slug='shop-front',
+                summary='A simple product catalogue with browsing and order history.',
+                category='E-commerce',
+                featured=True,
+                technologies=['Django', 'HTML', 'CSS'],
+                github_url='https://github.com/suyogpantha',
+                live_url='',
+                image=SimpleNamespace(url='/media/projects/shop-front.png'),
+            ),
+            SimpleNamespace(
+                title='Weather Dashboard',
+                slug='weather-dashboard',
+                summary='Live weather reports in a clean, responsive Django interface.',
+                category='Dashboard',
+                featured=True,
+                technologies=['Django', 'Python', 'HTML', 'CSS'],
+                github_url='https://github.com/suyogpantha',
+                live_url='https://suyogweather.pythonanywhere.com/',
+                image=SimpleNamespace(url='/media/projects/weather-dashboard-screenshot.png'),
+            ),
+        ]
         return context
 
     def get_queryset(self):
