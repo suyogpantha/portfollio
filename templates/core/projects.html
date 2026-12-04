@@ -41,10 +41,29 @@
           </div>
         </article>
       {% empty %}
-        <div class="empty-state">
-          <h3>Nothing here yet</h3>
-          <p class="muted">Try another category or add projects in the <a href="{% url 'admin:index' %}">admin panel</a>.</p>
-        </div>
+        {% if default_project %}
+          <article class="card project-card reveal">
+            <div class="project-image">
+              {% if default_project.image %}<img src="{{ default_project.image.url }}" alt="{{ default_project.title }}">{% else %}<div class="project-image-placeholder"><span>{{ default_project.title|slice:":1" }}</span></div>{% endif %}
+              <span class="project-overlay">View case study &rarr;</span>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="tag">{{ default_project.category|default:"Project" }}</span>{% if default_project.featured %}<span class="star" title="Featured">&#9733;</span>{% endif %}</div>
+              <h3>{{ default_project.title }}</h3>
+              <p class="muted">{{ default_project.summary }}</p>
+              <div class="tech-list">{% for tech in default_project.technology_list %}<span class="chip">{{ tech }}</span>{% endfor %}</div>
+              <div class="project-actions">
+                <a href="{% url 'core:project_detail' default_project.slug %}" class="text-link">Explore project &rarr;</a>
+                {% if default_project.live_url %}<a href="{{ default_project.live_url }}" class="chip live-chip" target="_blank" rel="noopener">Live site &nearr;</a>{% endif %}
+              </div>
+            </div>
+          </article>
+        {% else %}
+          <div class="empty-state">
+            <h3>Nothing here yet</h3>
+            <p class="muted">Try another category or add projects in the <a href="{% url 'admin:index' %}">admin panel</a>.</p>
+          </div>
+        {% endif %}
       {% endfor %}
     </div>
 

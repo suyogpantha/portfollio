@@ -58,10 +58,11 @@ class ProjectListView(SiteContextMixin, ListView):
         context = super().get_context_data(**kwargs)
         context['categories'] = Project.objects.values_list('category', flat=True).distinct()
         context['active_category'] = self.request.GET.get('category', '')
+        context['default_project'] = Project.objects.filter(featured=True).first()
         return context
 
     def get_queryset(self):
-        queryset = super().get_queryset()
+        queryset = super().get_queryset().order_by('-featured', 'pk')
         category = self.request.GET.get('category')
         if category:
             queryset = queryset.filter(category__iexact=category)
