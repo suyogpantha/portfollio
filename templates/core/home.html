@@ -35,9 +35,9 @@
       <div class="art-halo"></div>
       <div class="art-frame">
         {% if profile.avatar %}
-          <img src="{{ profile.avatar.url }}" alt="">
+          <img src="{{ profile.avatar.url }}" alt="{{ profile.name }}">
         {% else %}
-          <div class="avatar-placeholder">{{ profile.name|slice:":1" }}</div>
+          <img src="/media/profile/suyog-portrait.webp" alt="{{ profile.name }}">
         {% endif %}
       </div>
       <div class="code-card">
