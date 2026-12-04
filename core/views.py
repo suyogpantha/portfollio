@@ -58,7 +58,18 @@ class ProjectListView(SiteContextMixin, ListView):
         context = super().get_context_data(**kwargs)
         context['categories'] = Project.objects.values_list('category', flat=True).distinct()
         context['active_category'] = self.request.GET.get('category', '')
-        context['default_project'] = Project.objects.filter(featured=True).first()
+        # Manually written default project shown in the projects section.
+        context['default_project'] = {
+            'title': 'Subway Dash 3D',
+            'slug': 'subway-suffer-game',
+            'summary': 'An endless 3D subway runner built with Django, Three.js and plain JavaScript — dodge trains, jump barriers and chase the high score.',
+            'category': 'Game',
+            'featured': True,
+            'technologies': ['Python', 'Django', 'Three.js', 'JavaScript', 'SQLite'],
+            'github_url': 'https://github.com/suyogpantha',
+            'live_url': '',
+            'image': None,
+        }
         return context
 
     def get_queryset(self):
