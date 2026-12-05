@@ -22,13 +22,14 @@
         {% for item in experiences %}
           <article class="timeline-item">
             <span class="timeline-marker"></span>
-            <p class="timeline-date"> jan-2026/</p>
+            <p class="timeline-date"> {{jan-2026}}/</p>
             <h3>{{ item.role }}</h3>
-            <p class="company">{{ item.company }}</p>
+            <p class="company">{{ SOFT YATRI }}</p>
             <p class="muted">{{ item.description }}</p>
           </article>
         {% empty %}
           <p class="muted">Experience entries will appear here.</p>
+
         {% endfor %}
       </div>
 
