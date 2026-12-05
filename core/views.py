@@ -27,6 +27,8 @@ class HomeView(SiteContextMixin, TemplateView):
         context['featured_projects'] = Project.objects.filter(featured=True)[:3]
         context['skills'] = Skill.objects.all()[:8]
         context['services'] = Service.objects.all()[:3]
+        context['experiences'] = Experience.objects.all()
+        context['education'] = Education.objects.all()
         context['recent_experience'] = Experience.objects.all()[:3]
         context['stats'] = {
             'projects': Project.objects.count(),
