@@ -83,7 +83,7 @@ class ProjectListView(SiteContextMixin, ListView):
                 featured=True,
                 technologies=['Django', 'Python', 'HTML', 'CSS'],
                 github_url='https://github.com/suyogpantha',
-                live_url='https://suyogportfolio.pythonanywhere.com/',
+                live_url='https://suyog15.onrender.com/',
                 image=SimpleNamespace(url='/media/projects/portfolio-cms.png'),
             ),
             SimpleNamespace(
@@ -105,7 +105,7 @@ class ProjectListView(SiteContextMixin, ListView):
                 featured=True,
                 technologies=['Django', 'HTML', 'CSS'],
                 github_url='https://github.com/suyogpantha',
-                live_url='https://suyog15.onrender.com/',
+                live_url='',
                 image=SimpleNamespace(url='/media/projects/shop-front.png'),
             ),
             SimpleNamespace(
