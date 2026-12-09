@@ -98,7 +98,7 @@ class Command(BaseCommand):
                 'technologies': 'Django, HTML, CSS',
                 'image': 'projects/shop-front.png',
                 'github_url': 'https://github.com/suyogpantha',
-                'live_url': '',
+                'live_url': 'https://suyog15.onrender.com/',
                 'featured': True,
                 'order': 3,
             },
